@@ -105,7 +105,6 @@ struct Log: View {
               } label: {
                 HStack {
                   Text(e.observedAtUtc).foregroundStyle(.secondary)
-                  Text(e.source).frame(width: 90)
                   Text(description(e))
                 }
                 .padding(6).contentShape(Rectangle())
@@ -132,7 +131,78 @@ struct Log: View {
     return t
   }
 }
+struct AssociationBanner: View {
+  let sample: Row?
+  let lastRoam: Row?
+  let count: Int
+  let status: String
+  let highlight: Bool
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+  var accent: Color { highlight ? .orange : .teal }
+
+  func field(_ title: String, _ value: String, mono: Bool = false) -> some View {
+    VStack(alignment: .leading, spacing: 3) {
+      Text(title).font(.caption.bold()).tracking(1).foregroundStyle(.secondary)
+      Text(value)
+        .font(.system(size: 24, weight: .bold, design: mono ? .monospaced : .default))
+        .lineLimit(1).minimumScaleFactor(0.66).truncationMode(.middle)
+        .textSelection(.enabled).help(value)
+    }
+  }
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 8) {
+      HStack(spacing: 16) {
+        Image(systemName: highlight ? "arrow.left.arrow.right.circle.fill" : "wifi")
+          .font(.system(size: 28, weight: .semibold)).foregroundStyle(accent).frame(width: 35)
+        field("SSID", sample?.ssid ?? "—").frame(maxWidth: .infinity, alignment: .leading)
+        Divider().frame(height: 38)
+        field("BSSID", sample?.bssid ?? "—", mono: true).frame(width: 270, alignment: .leading)
+        Divider().frame(height: 38)
+        field("RSSI", sample?.rssi.map { String(format: "%.0f dBm", $0) } ?? "—")
+          .monospacedDigit().frame(width: 118, alignment: .leading)
+        field("ROAMS", String(count)).monospacedDigit().frame(minWidth: 64, alignment: .leading)
+      }
+      HStack(spacing: 12) {
+        if let e = lastRoam, highlight {
+          Text(e.ping ? "로밍 #\(count) · Ping-pong" : "로밍 #\(count)")
+            .fontWeight(.bold).padding(.horizontal, 8).padding(.vertical, 2)
+            .background(.orange, in: Capsule()).foregroundStyle(.black)
+          Text("\(show(e.oldBSSID))  →  \(show(e.bssid))").font(
+            .system(.body, design: .monospaced).bold())
+          Text("ΔRSSI " + (e.deltaRSSI.map { String(format: "%+.0f dB", $0) } ?? "N/A")).bold()
+          Spacer()
+          Text("\(show(e.oldBand)) → \(show(e.band)) GHz")
+        } else {
+          Text(status).bold().foregroundStyle(.secondary)
+          if let s = sample {
+            if let alias = s.alias { Text(alias).bold() }
+            if s.channel != nil { Text(link(s)) }
+            if !s.reason.isEmpty { Text(s.reason).foregroundStyle(.orange) }
+          }
+          Spacer()
+          if let e = lastRoam {
+            Text("최근 로밍  \(show(e.oldBSSID)) → \(show(e.bssid))")
+              .font(.caption.monospaced()).foregroundStyle(.secondary)
+          }
+        }
+      }.lineLimit(1).minimumScaleFactor(0.8).frame(height: 22)
+    }
+    .padding(.horizontal, 16).padding(.vertical, 10)
+    .background(accent.opacity(highlight ? 0.19 : 0.07), in: RoundedRectangle(cornerRadius: 12))
+    .overlay {
+      RoundedRectangle(cornerRadius: 12).strokeBorder(
+        accent.opacity(highlight ? 1 : 0.28), lineWidth: highlight ? 3 : 1)
+    }
+    .animation(reduceMotion ? nil : .easeInOut(duration: 0.22), value: highlight)
+  }
+}
+
 struct Dashboard: View {
+  @LocalState private var highlightedID: UUID?
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
   @Environment(\.scenePhase) private var phase
   @LocalState var showPing = false
   @StateObject var m = Model()
@@ -146,10 +216,15 @@ struct Dashboard: View {
     let events = rows.filter { $0.kind == "event" }
     let end = rows.suffix(30).map { $0.t }.max() ?? 0
     let s = rows.last { $0.kind == "sample" }
+    let roam = events.last { $0.isRoam }
+    let active = m.running && !m.paused && !m.replay && !m.busy
+    let highlighted = active && highlightedID != nil && highlightedID == roam?.id
     VStack(spacing: 12) {
       HStack {
-        Image(systemName: "wifi").font(.title).foregroundStyle(.teal)
+        Image(nsImage: NSApplication.shared.applicationIconImage)
+          .resizable().scaledToFit().frame(width: 40, height: 40).accessibilityHidden(true)
         Text("Wi-Fi Roaming Monitor").font(.title2.bold())
+        Text("v" + Config.appVersion).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
         if m.config.demo {
           Text("DEMO · 모의 데이터").bold().padding(6).background(.orange, in: Capsule())
             .foregroundStyle(.black)
@@ -193,7 +268,20 @@ struct Dashboard: View {
           }
         }
       }.disabled(m.busy)
-      Divider()
+      if m.running || s != nil {
+        TimelineView(.periodic(from: .now, by: 1)) { ctx in
+          let stale =
+            active
+            && ctx.date.timeIntervalSince(
+              s.flatMap { iso.date(from: $0.observedAtUtc) } ?? .distantPast) > 2
+          let state =
+            m.replay
+            ? "마지막 기록"
+            : m.paused ? "일시정지 · 마지막 기록" : s == nil ? "연결 확인 중" : stale ? "갱신 지연 · 마지막 기록" : "현재 연결"
+          AssociationBanner(
+            sample: s, lastRoam: roam, count: m.roamCount, status: state, highlight: highlighted)
+        }
+      }
       HStack(spacing: 12) {
         VStack(alignment: .leading, spacing: 12) {
           HStack {
@@ -219,7 +307,7 @@ struct Dashboard: View {
             in: 0...max(end, 1))
           let p = rows.last { $0.kind == "probe" }
           HStack {
-            Text("Roams  \(m.roamCount)").bold()
+            Text("RF · \(m.config.interval) ms").foregroundStyle(.secondary)
             Spacer()
             Text(
               p == nil
@@ -228,6 +316,13 @@ struct Dashboard: View {
             )
           }.monospacedDigit()
         }.padding().background(.background, in: RoundedRectangle(cornerRadius: 12))
+          .overlay {
+            RoundedRectangle(cornerRadius: 12).strokeBorder(
+              .orange.opacity(highlighted ? 0.9 : 0), lineWidth: 3
+            )
+            .animation(reduceMotion ? nil : .easeInOut(duration: 0.24), value: highlighted)
+            .allowsHitTesting(false)
+          }
         VStack(spacing: 8) {
           Picker("Sidebar", selection: $showPing) {
             Text("현재 연결").tag(false)
@@ -243,9 +338,18 @@ struct Dashboard: View {
               description: Text("Start에서 실측 또는 DEMO를 선택하세요."))
           }
         }.frame(width: 300)
-      }.frame(minHeight: 310)
-      Log(m: m, events: events, focus: $focus).frame(minHeight: 140, maxHeight: 210)
+      }.frame(minHeight: 270)
+      Log(m: m, events: events, focus: $focus).frame(minHeight: 115, maxHeight: 185)
     }.padding(18).frame(minWidth: 990, minHeight: 660)
+      .onChange(of: roam?.id) { _, id in
+        highlightedID = active ? id : nil
+      }
+      .onChange(of: active) { _, live in if !live { highlightedID = nil } }
+      .task(id: highlightedID) {
+        guard let id = highlightedID else { return }
+        do { try await Task.sleep(for: .seconds(3.5)) } catch { return }
+        if highlightedID == id { highlightedID = nil }
+      }
       .onChange(of: phase, initial: true) { _, current in
         if current == .active { m.checkLocation() }
       }

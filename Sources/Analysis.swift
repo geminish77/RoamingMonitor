@@ -4,7 +4,8 @@ struct Radio: Codable {
   var bssid: String, alias: String, band: String?, eirp: Double?, source: String?, timestamp: Date?
 }
 struct Config: Codable {
-  var schemaVersion = 1, version = "1.1.0", id = UUID(), start = Date(),
+  static let appVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.2.1"
+  var schemaVersion = 1, version = Config.appVersion, id = UUID(), start = Date(),
     os = ProcessInfo.processInfo.operatingSystemVersionString
   var device = Host.current().localizedName ?? "Mac", title = "Walk test", site = "", firmware = "",
     inventory = "", vlan = "", auth = "", notes = ""
@@ -45,6 +46,7 @@ struct Row: Codable, Identifiable {
   }
   var power: Double? { mw.flatMap { $0 > 0 ? 10 * log10($0) : nil } }
   var valid: Bool { bssid != nil && ssid != nil && reason.isEmpty }
+  var isRoam: Bool { kind == "event" && result == "Roam" }
   var eligible: Bool { ["ok", "lost", "late"].contains(result ?? "") }
   var name: String { alias ?? bssid ?? "N/A" }
 }

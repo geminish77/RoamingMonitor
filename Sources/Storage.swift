@@ -106,9 +106,11 @@ struct Archive {
         "bssid", "rssi", "noise", "snr", "tx", "mw", "client_dBm", "eirp",
         "sample_interval_actual_ms", "result",
       ]
+      if kind == "event" { keys.removeAll { $0 == "source" } }
       var lines = [[String: String]]()
       for r in items {
         var d = try fields(r)
+        if kind == "event" { d["source"] = nil }
         d["monotonic_elapsed_ms"] = d.removeValue(forKey: "t")
         d["sample_interval_actual_ms"] = d.removeValue(forKey: "interval")
         d["snr"] = r.snr.map { String($0) }

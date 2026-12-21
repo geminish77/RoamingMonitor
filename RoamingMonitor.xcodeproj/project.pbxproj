@@ -1,11 +1,14 @@
 // !$*UTF8*$!
 { archiveVersion = 1; classes = {}; objectVersion = 56; objects = {
 000000000000000000000001 = { isa = PBXProject; buildConfigurationList = 000000000000000000000007; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; knownRegions = (en, Base); mainGroup = 000000000000000000000002; productRefGroup = 000000000000000000000003; projectDirPath = ""; projectRoot = ""; targets = (000000000000000000000004); };
-000000000000000000000002 = { isa = PBXGroup; children = (000000000000000000000003,000000000000000000000014,000000000000000000000015,000000000000000000000016,000000000000000000000017,000000000000000000000018,000000000000000000000019,00000000000000000000001A); sourceTree = "<group>"; };
+000000000000000000000002 = { isa = PBXGroup; children = (000000000000000000000003,000000000000000000000014,000000000000000000000015,000000000000000000000016,000000000000000000000017,000000000000000000000018,000000000000000000000019,00000000000000000000001A,00000000000000000000001B); sourceTree = "<group>"; };
 000000000000000000000003 = { isa = PBXGroup; name = Products; children = (000000000000000000000005); sourceTree = "<group>"; };
-000000000000000000000004 = { isa = PBXNativeTarget; buildConfigurationList = 000000000000000000000008; buildPhases = (000000000000000000000006); buildRules = (); dependencies = (); name = RoamingMonitor; productName = RoamingMonitor; productReference = 000000000000000000000005; productType = "com.apple.product-type.application"; };
+000000000000000000000004 = { isa = PBXNativeTarget; buildConfigurationList = 000000000000000000000008; buildPhases = (000000000000000000000006,000000000000000000000009); buildRules = (); dependencies = (); name = RoamingMonitor; productName = RoamingMonitor; productReference = 000000000000000000000005; productType = "com.apple.product-type.application"; };
 000000000000000000000005 = { isa = PBXFileReference; explicitFileType = wrapper.application; path = RoamingMonitor.app; sourceTree = BUILT_PRODUCTS_DIR; };
 000000000000000000000006 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000028,000000000000000000000029,00000000000000000000002A,00000000000000000000002B,00000000000000000000002C,00000000000000000000002D,00000000000000000000002E); runOnlyForDeploymentPostprocessing = 0; };
+000000000000000000000009 = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (00000000000000000000002F); runOnlyForDeploymentPostprocessing = 0; };
+00000000000000000000001B = { isa = PBXFileReference; lastKnownFileType = image.icns; path = "Resources/AppIcon.icns"; sourceTree = "<group>"; };
+00000000000000000000002F = { isa = PBXBuildFile; fileRef = 00000000000000000000001B; };
 000000000000000000000014 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Analysis.swift"; sourceTree = "<group>"; };
 000000000000000000000028 = { isa = PBXBuildFile; fileRef = 000000000000000000000014; };
 000000000000000000000015 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/App.swift"; sourceTree = "<group>"; };

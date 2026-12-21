@@ -1,4 +1,4 @@
-Wi-Fi Roaming Monitor 1.1.0
+Wi-Fi Roaming Monitor 1.2.1
 macOS 14 이상 · Apple Silicon 및 Intel
 
 1. DMG를 열어 Roaming Monitor.app을 Applications 폴더에 복사합니다.

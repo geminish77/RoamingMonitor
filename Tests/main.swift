@@ -133,3 +133,16 @@ assert(!LocationPrompt.takeIfNeeded(undecided:true, defaults:UserDefaults(suiteN
 assert(!LocationPrompt.takeIfNeeded(undecided:false, defaults:preferences))
 preferences.removePersistentDomain(forName:suite)
 print("PASS location prompt once and existing decisions")
+
+assert(pair.filter(\.isRoam).count == 1)
+assert(!run([a,down,b]).contains(where: \.isRoam))
+assert(!run([a,guest]).contains(where: \.isRoam))
+assert(!run([a,denied,b]).contains(where: \.isRoam))
+assert(run([a,b,back]).filter(\.isRoam).count == 2)
+print("PASS roaming highlight event selection")
+
+let eventCSV = try String(contentsOf: output.appendingPathComponent("events.csv"), encoding: .utf8)
+let eventKeys = eventCSV.prefix(while: { !$0.isNewline }).split(separator: ",")
+assert(!eventKeys.contains("source") && eventKeys.contains("result"))
+assert(replay.contains { $0.kind == "event" && $0.source == "DEMO" })
+print("PASS event CSV without source, raw replay intact")

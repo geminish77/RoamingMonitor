@@ -1,10 +1,18 @@
 # Wi-Fi Roaming Monitor
 
-macOS 14 이상을 대상으로 한 SwiftUI 앱입니다. 버전 1.1.0은 Apple Silicon과 Intel을 함께 지원하는 Universal 2 테스트 빌드입니다. 설치 방법은 [INSTALL.txt](INSTALL.txt)를 참고하세요. 앱을 더블 클릭하면 대기 화면이 열립니다. 자동 측정이나 자동 업로드는 없습니다.
+macOS 14 이상을 대상으로 한 SwiftUI 앱입니다. 버전 1.2.1은 Apple Silicon과 Intel을 함께 지원하는 Universal 2 테스트 빌드입니다. 설치 방법은 [INSTALL.txt](INSTALL.txt)를 참고하세요. 앱을 더블 클릭하면 대기 화면이 열립니다. 자동 측정이나 자동 업로드는 없습니다.
 
-## 다운로드
+## 1.2.1 다운로드
 
-[macOS Universal DMG](https://github.com/geminish77/RoamingMonitor/raw/refs/heads/main/dist/RoamingMonitor-1.1.0-universal.dmg) · [ZIP](https://github.com/geminish77/RoamingMonitor/raw/refs/heads/main/dist/RoamingMonitor-1.1.0-universal.zip) · [SHA-256](dist/SHA256SUMS.txt)
+[macOS Universal DMG](https://github.com/geminish77/RoamingMonitor/raw/refs/heads/main/dist/RoamingMonitor-1.2.1-universal.dmg) · [ZIP](https://github.com/geminish77/RoamingMonitor/raw/refs/heads/main/dist/RoamingMonitor-1.2.1-universal.zip) · [SHA-256](dist/RoamingMonitor-1.2.1-universal-SHA256SUMS.txt)
+
+새 에메랄드색 아이콘을 앱과 창 상단에 적용했습니다. 이벤트 로그와 events.csv에서 출처 열을 제거했습니다. 원본 raw.ndjson에는 재분석용 출처가 남습니다. 앱 상단 버전, DMG 이름, 볼륨 이름은 모두 앱 번들의 버전을 사용합니다.
+
+## 로밍 표시
+
+상단에는 SSID, BSSID, RSSI, 로밍 횟수가 표시됩니다. 오른쪽 Ping Test를 선택하거나 그래프를 과거로 이동해도 실측 중에는 최신 연결 정보가 유지됩니다. 기록을 열면 마지막 샘플이 표시됩니다.
+
+동일 SSID에서 단절 없이 BSSID가 바뀌면 상단과 그래프 테두리가 3.5초 동안 주황색으로 강조됩니다. 이전·새 BSSID, RSSI 변화와 주파수 대역을 확인하세요. 일시정지와 기록 불러오기에는 효과가 나오지 않습니다. macOS 동작 줄이기 설정을 켜면 색상이 즉시 전환됩니다. DEMO의 첫 전환은 약 9초 후에 나타납니다.
 
 이 빌드는 Developer ID 공증을 받지 않은 테스트 버전입니다. macOS 정책에 따라 실행이 제한될 수 있습니다.
 
