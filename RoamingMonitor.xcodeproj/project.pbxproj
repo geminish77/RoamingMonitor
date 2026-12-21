@@ -1,0 +1,29 @@
+// !$*UTF8*$!
+{ archiveVersion = 1; classes = {}; objectVersion = 56; objects = {
+000000000000000000000001 = { isa = PBXProject; buildConfigurationList = 000000000000000000000007; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; knownRegions = (en, Base); mainGroup = 000000000000000000000002; productRefGroup = 000000000000000000000003; projectDirPath = ""; projectRoot = ""; targets = (000000000000000000000004); };
+000000000000000000000002 = { isa = PBXGroup; children = (000000000000000000000003,000000000000000000000014,000000000000000000000015,000000000000000000000016,000000000000000000000017,000000000000000000000018,000000000000000000000019,00000000000000000000001A); sourceTree = "<group>"; };
+000000000000000000000003 = { isa = PBXGroup; name = Products; children = (000000000000000000000005); sourceTree = "<group>"; };
+000000000000000000000004 = { isa = PBXNativeTarget; buildConfigurationList = 000000000000000000000008; buildPhases = (000000000000000000000006); buildRules = (); dependencies = (); name = RoamingMonitor; productName = RoamingMonitor; productReference = 000000000000000000000005; productType = "com.apple.product-type.application"; };
+000000000000000000000005 = { isa = PBXFileReference; explicitFileType = wrapper.application; path = RoamingMonitor.app; sourceTree = BUILT_PRODUCTS_DIR; };
+000000000000000000000006 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000028,000000000000000000000029,00000000000000000000002A,00000000000000000000002B,00000000000000000000002C,00000000000000000000002D,00000000000000000000002E); runOnlyForDeploymentPostprocessing = 0; };
+000000000000000000000014 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Analysis.swift"; sourceTree = "<group>"; };
+000000000000000000000028 = { isa = PBXBuildFile; fileRef = 000000000000000000000014; };
+000000000000000000000015 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/App.swift"; sourceTree = "<group>"; };
+000000000000000000000029 = { isa = PBXBuildFile; fileRef = 000000000000000000000015; };
+000000000000000000000016 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Collectors.swift"; sourceTree = "<group>"; };
+00000000000000000000002A = { isa = PBXBuildFile; fileRef = 000000000000000000000016; };
+000000000000000000000017 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Dashboard.swift"; sourceTree = "<group>"; };
+00000000000000000000002B = { isa = PBXBuildFile; fileRef = 000000000000000000000017; };
+000000000000000000000018 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Session.swift"; sourceTree = "<group>"; };
+00000000000000000000002C = { isa = PBXBuildFile; fileRef = 000000000000000000000018; };
+000000000000000000000019 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Storage.swift"; sourceTree = "<group>"; };
+00000000000000000000001A = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Ping.swift"; sourceTree = "<group>"; };
+00000000000000000000002D = { isa = PBXBuildFile; fileRef = 000000000000000000000019; };
+00000000000000000000002E = { isa = PBXBuildFile; fileRef = 00000000000000000000001A; };
+000000000000000000000007 = { isa = XCConfigurationList; buildConfigurations = (00000000000000000000000E,00000000000000000000000F); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+00000000000000000000000E = { isa = XCBuildConfiguration; buildSettings = { SDKROOT = macosx; MACOSX_DEPLOYMENT_TARGET = 14.0; SWIFT_VERSION = 5.0; }; name = Debug; };
+00000000000000000000000F = { isa = XCBuildConfiguration; buildSettings = { SDKROOT = macosx; MACOSX_DEPLOYMENT_TARGET = 14.0; SWIFT_VERSION = 5.0; }; name = Release; };
+000000000000000000000008 = { isa = XCConfigurationList; buildConfigurations = (000000000000000000000010,000000000000000000000011); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+000000000000000000000010 = { isa = XCBuildConfiguration; buildSettings = { SDKROOT = macosx; MACOSX_DEPLOYMENT_TARGET = 14.0; SWIFT_VERSION = 5.0; PRODUCT_NAME = RoamingMonitor; PRODUCT_BUNDLE_IDENTIFIER = local.shawn.RoamingMonitor; INFOPLIST_FILE = Info.plist; CODE_SIGN_IDENTITY = "-"; ENABLE_APP_SANDBOX = NO; }; name = Debug; };
+000000000000000000000011 = { isa = XCBuildConfiguration; buildSettings = { SDKROOT = macosx; MACOSX_DEPLOYMENT_TARGET = 14.0; SWIFT_VERSION = 5.0; PRODUCT_NAME = RoamingMonitor; PRODUCT_BUNDLE_IDENTIFIER = local.shawn.RoamingMonitor; INFOPLIST_FILE = Info.plist; CODE_SIGN_IDENTITY = "-"; ENABLE_APP_SANDBOX = NO; }; name = Release; };
+}; rootObject = 000000000000000000000001; }

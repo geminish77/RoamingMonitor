@@ -1,0 +1,17 @@
+.DS_Store
+*.app/
+*.dmg
+*.zip
+dist/
+.build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.p12
+*.p8
+*.key
+.env*
+/WiFi_Roaming_KPI_Monitor_Codex_Handover.md
+/Walk-*/
+/DEMO-*/
+!/DEMO-045F60C0/

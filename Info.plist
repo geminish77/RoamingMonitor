@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>local.shawn.RoamingMonitor</string>
+<key>CFBundleName</key><string>Roaming Monitor</string>
+<key>CFBundleExecutable</key><string>RoamingMonitor</string>
+<key>CFBundleVersion</key><string>2</string>
+<key>CFBundleShortVersionString</key><string>1.1.0</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>NSLocationUsageDescription</key><string>Wi-Fi 로밍을 판정하기 위해 현재 SSID와 BSSID를 확인합니다. 좌표는 수집하지 않습니다.</string>
+<key>NSLocationWhenInUseUsageDescription</key><string>Wi-Fi SSID와 BSSID를 확인합니다. 좌표는 저장하지 않습니다.</string>
+<key>NSLocalNetworkUsageDescription</key><string>사용자가 선택한 게이트웨이 Ping 및 UDP echo 서버 응답 시간을 측정합니다.</string>
+</dict></plist>
