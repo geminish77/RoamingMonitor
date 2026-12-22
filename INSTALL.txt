@@ -1,6 +1,16 @@
 Wi-Fi Roaming Monitor 1.2.1
 macOS 14 이상 · Apple Silicon 및 Intel
 
+로컬 빌드로 설치 (권장)
+실행 중인 앱을 ⌘Q로 종료한 뒤, GitHub README에서 설치 스크립트를 확인하고
+터미널에 다음 한 줄을 붙여넣으세요.
+
+f=$(mktemp) && curl -fsSL https://raw.githubusercontent.com/geminish77/RoamingMonitor/6a8e007d02651e2279b3120081010f54008bbf49/install-local.sh -o "$f" && /bin/bash "$f"
+
+Apple 개발 도구가 필요하면 설치를 승인하세요. 소스 다운로드와 빌드가 끝나면
+사용자 응용 프로그램 폴더의 Roaming Monitor Local이 열립니다.
+
+DMG로 설치
 1. DMG를 열어 Roaming Monitor.app을 Applications 폴더에 복사합니다.
    관리자 권한이 없으면 사용자 홈의 ~/Applications 폴더에 복사할 수 있습니다.
    ZIP으로 받았다면 압축을 풀고 앱을 응용 프로그램 폴더에 복사합니다.

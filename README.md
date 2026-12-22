@@ -2,7 +2,28 @@
 
 macOS 14 이상을 대상으로 한 SwiftUI 앱입니다. 버전 1.2.1은 Apple Silicon과 Intel을 함께 지원하는 Universal 2 테스트 빌드입니다. 설치 방법은 [INSTALL.txt](INSTALL.txt)를 참고하세요. 앱을 더블 클릭하면 대기 화면이 열립니다. 자동 측정이나 자동 업로드는 없습니다.
 
-## 1.2.1 다운로드
+## 다른 Mac에 로컬 빌드로 설치하기 (권장)
+
+macOS 14 이상 · Apple Silicon 또는 Intel · 인터넷 연결 필요
+
+1. 실행 중인 Roaming Monitor가 있으면 측정을 저장하고 ⌘Q로 종료합니다.
+2. [설치 스크립트](https://github.com/geminish77/RoamingMonitor/blob/6a8e007d02651e2279b3120081010f54008bbf49/install-local.sh)를 확인하고 신뢰하는 경우에만 **터미널**에서 아래 한 줄을 실행합니다. sudo는 사용하지 마세요.
+
+```bash
+f=$(mktemp) && curl -fsSL https://raw.githubusercontent.com/geminish77/RoamingMonitor/6a8e007d02651e2279b3120081010f54008bbf49/install-local.sh -o "$f" && /bin/bash "$f"
+```
+
+3. Apple 개발 도구 설치 창이 뜨면 **설치**를 선택합니다. 설치 후 자동으로 이어집니다. 30분이 지나면 도구 설치를 마친 후 같은 명령을 다시 실행하세요.
+4. 설치가 끝나면 `~/Applications/Roaming Monitor Local.app`이 열립니다. Finder에서 ⇧⌘G로 `~/Applications`를 입력하면 찾을 수 있습니다. 처음 실행할 때 SSID와 BSSID 확인용 위치 권한을 허용하세요.
+
+이 명령은 [1.2.1 소스](https://github.com/geminish77/RoamingMonitor/tree/ec3e196f299d566b8c97406c1a0cffc4515c0216)를 고정된 커밋으로 받아 해당 Mac의 CPU용 앱을 빌드하고 로컬 서명을 검증합니다. 무료 Command Line Tools 또는 Xcode와 macOS 14 이상 SDK가 필요합니다. 유료 개발자 계정이나 GitHub 로그인은 필요하지 않습니다. macOS 보안 설정을 변경하지 않으며 회사 정책에 따라 설치가 제한될 수 있습니다.
+
+- 이전 Local 앱은 `~/Library/Application Support/RoamingMonitor/Backups`에 백업합니다. 기존 DMG 앱과 측정 데이터는 삭제하지 않습니다.
+- 저장소를 이미 내려받았다면 폴더에서 `bash install-local.sh`를 실행해도 됩니다. 이 경우에도 고정 버전의 소스를 GitHub에서 다시 받습니다.
+- 실행 없이 설치하려면 `bash install-local.sh --no-launch`, 임시 폴더에서 검증하려면 `bash install-local.sh --test-install`을 사용합니다.
+- 이 명령은 1.2.1 전용입니다. 새 버전은 해당 버전의 README 명령을 사용하세요.
+
+## 1.2.1 바이너리 다운로드
 
 [macOS Universal DMG](https://github.com/geminish77/RoamingMonitor/raw/refs/heads/main/dist/RoamingMonitor-1.2.1-universal.dmg) · [ZIP](https://github.com/geminish77/RoamingMonitor/raw/refs/heads/main/dist/RoamingMonitor-1.2.1-universal.zip) · [SHA-256](dist/RoamingMonitor-1.2.1-universal-SHA256SUMS.txt)
 
