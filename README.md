@@ -4,7 +4,11 @@ macOS 14 이상을 대상으로 한 SwiftUI 앱입니다. 버전 1.2.1은 Apple 
 
 ## 1.2.1 다운로드
 
-[macOS Universal DMG](https://github.com/geminish77/RoamingMonitor/raw/refs/heads/main/dist/RoamingMonitor-1.2.1-universal.dmg) · [ZIP](https://github.com/geminish77/RoamingMonitor/raw/refs/heads/main/dist/RoamingMonitor-1.2.1-universal.zip) · [SHA-256](dist/RoamingMonitor-1.2.1-universal-SHA256SUMS.txt)
+[**macOS 설치 프로그램 받기 (.pkg)**](https://github.com/geminish77/RoamingMonitor/raw/refs/heads/main/dist/RoamingMonitor-1.2.1-universal.pkg) · [설치용 DMG](https://github.com/geminish77/RoamingMonitor/raw/refs/heads/main/dist/RoamingMonitor-1.2.1-universal-installer.dmg) · [SHA-256](dist/RoamingMonitor-1.2.1-universal-installer-SHA256SUMS.txt)
+
+기존 앱을 종료한 뒤 PKG를 더블클릭하고 **계속 → 설치 → 관리자 인증 → 닫기** 순서로 진행하세요. 응용 프로그램 폴더에서 Roaming Monitor를 실행하세요. DMG를 받았다면 그 안의 PKG를 실행하면 됩니다. 별도 드래그가 필요 없습니다. 두 파일에는 같은 버전이 들어 있습니다.
+
+**서명 안내**  현재 설치 패키지는 미서명이며 앱은 로컬 서명 상태입니다. Apple 공증을 받지 않아 macOS 정책에 따라 설치나 실행이 차단될 수 있습니다.
 
 새 에메랄드색 아이콘을 앱과 창 상단에 적용했습니다. 이벤트 로그와 events.csv에서 출처 열을 제거했습니다. 원본 raw.ndjson에는 재분석용 출처가 남습니다. 앱 상단 버전, DMG 이름, 볼륨 이름은 모두 앱 번들의 버전을 사용합니다.
 
@@ -13,8 +17,6 @@ macOS 14 이상을 대상으로 한 SwiftUI 앱입니다. 버전 1.2.1은 Apple 
 상단에는 SSID, BSSID, RSSI, 로밍 횟수가 표시됩니다. 오른쪽 Ping Test를 선택하거나 그래프를 과거로 이동해도 실측 중에는 최신 연결 정보가 유지됩니다. 기록을 열면 마지막 샘플이 표시됩니다.
 
 동일 SSID에서 단절 없이 BSSID가 바뀌면 상단과 그래프 테두리가 3.5초 동안 주황색으로 강조됩니다. 이전·새 BSSID, RSSI 변화와 주파수 대역을 확인하세요. 일시정지와 기록 불러오기에는 효과가 나오지 않습니다. macOS 동작 줄이기 설정을 켜면 색상이 즉시 전환됩니다. DEMO의 첫 전환은 약 9초 후에 나타납니다.
-
-이 빌드는 Developer ID 공증을 받지 않은 테스트 버전입니다. macOS 정책에 따라 실행이 제한될 수 있습니다.
 
 ## 첫 실행
 
@@ -57,7 +59,7 @@ bash build.sh
 bash test.sh
 ```
 
-설치된 Command Line Tools와 macOS SDK로 Universal 2 앱을 만듭니다. 빌드 후 `bash package.sh`로 dist 폴더에 DMG와 ZIP을 생성합니다. Xcode에서는 RoamingMonitor.xcodeproj를 열고 My Mac에서 실행하세요. App Sandbox를 사용하지 않는 로컬 ad hoc 서명입니다. 배포용 공증이나 제한 entitlement가 없습니다. com.apple.wifi.events가 없으면 polling으로 동작합니다. 위치 권한 요청 여부는 UserDefaults에 기록하며 실제 허용 상태는 Core Location에서 읽습니다. 테스트는 임시 폴더를 사용합니다. Tests/Radio.swift는 Sources/Analysis.swift 및 Sources/Collectors.swift와 함께 별도 컴파일하는 실장비 확인용입니다.
+설치된 Command Line Tools와 macOS SDK로 Universal 2 앱을 만듭니다. 빌드 후 `bash package.sh`로 dist 폴더에 버전이 표시된 PKG와 설치용 DMG를 생성합니다. SIGN_IDENTITY는 앱 서명용, INSTALLER_IDENTITY는 패키지 서명용 인증서를 지정합니다. 공증은 별도로 진행합니다. Xcode에서는 RoamingMonitor.xcodeproj를 열고 My Mac에서 실행하세요. App Sandbox를 사용하지 않는 로컬 ad hoc 서명입니다. 배포용 공증이나 제한 entitlement가 없습니다. com.apple.wifi.events가 없으면 polling으로 동작합니다. 위치 권한 요청 여부는 UserDefaults에 기록하며 실제 허용 상태는 Core Location에서 읽습니다. 테스트는 임시 폴더를 사용합니다. Tests/Radio.swift는 Sources/Analysis.swift 및 Sources/Collectors.swift와 함께 별도 컴파일하는 실장비 확인용입니다.
 
 ### 이 Mac에서 확인한 범위
 
