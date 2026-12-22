@@ -1,2 +1,0 @@
-a50ec7b89b57fa60ed458a373ae2aeba6653caba471afb3b626d3da5111a958c  RoamingMonitor-1.2.1-universal.dmg
-059b48848c941ed359f679b59ca3caa0295f1b84dd51db1b2faac90493f1bb0a  RoamingMonitor-1.2.1-universal.zip

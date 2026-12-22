@@ -1,12 +1,22 @@
 # Wi-Fi Roaming Monitor
 
-macOS 14 이상을 대상으로 한 SwiftUI 앱입니다. 버전 1.2.1은 Apple Silicon과 Intel을 함께 지원하는 Universal 2 테스트 빌드입니다. 설치 방법은 [INSTALL.txt](INSTALL.txt)를 참고하세요. 앱을 더블 클릭하면 대기 화면이 열립니다. 자동 측정이나 자동 업로드는 없습니다.
+**1.2.1 · macOS 14 이상 · Apple Silicon 및 Intel**
+
+## 클릭해서 설치하기
+
+[**Roaming Monitor 1.2.1 설치 패키지 다운로드 (.pkg)**](https://github.com/geminish77/RoamingMonitor/raw/refs/heads/main/dist/RoamingMonitor-1.2.1-universal.pkg) · [SHA-256](dist/RoamingMonitor-1.2.1-universal.pkg.sha256)
+
+1. 실행 중인 앱에서 측정을 저장하고 ⌘Q로 종료하세요.
+2. 다운로드한 PKG를 더블클릭하고 **계속 → 설치 → 관리자 인증 → 닫기** 순서로 진행하세요.
+3. 응용 프로그램 폴더에서 **Roaming Monitor**를 실행하세요. 개발 도구는 필요하지 않습니다.
+
+**보안 안내**  PKG는 미서명이고 앱은 로컬 서명 상태입니다. Apple 공증을 받지 않아 개인용 Mac에서도 설치 또는 실행이 차단될 수 있습니다. 이 경우 아래의 로컬 빌드 방법을 참고하세요. 두 가지 방법 중 하나만 선택하면 됩니다. 이미 Roaming Monitor Local이 작동한다면 PKG를 추가 설치할 필요가 없습니다.
 
 ## 터미널 한 줄로 설치하기 (권장)
 
 macOS 14 이상 · Apple Silicon 또는 Intel · 인터넷 연결 필요
 
-1. 실행 중인 Roaming Monitor가 있으면 측정을 저장하고 ⌘Q로 종료합니다. 별도로 ZIP이나 DMG를 받을 필요가 없습니다.
+1. 실행 중인 Roaming Monitor가 있으면 측정을 저장하고 ⌘Q로 종료합니다. 별도의 설치 파일은 필요하지 않습니다.
 2. ⌘ + 스페이스를 누르고 ‘터미널’을 검색해 엽니다. [설치 스크립트](https://github.com/geminish77/RoamingMonitor/blob/6a8e007d02651e2279b3120081010f54008bbf49/install-local.sh)를 확인하고 신뢰하는 경우에만 아래 한 줄을 복사해 터미널에 붙여넣고 Return을 누르세요. sudo는 사용하지 마세요.
 
 ```bash
@@ -18,20 +28,10 @@ f=$(mktemp) && curl -fsSL https://raw.githubusercontent.com/geminish77/RoamingMo
 
 이 명령은 [1.2.1 소스](https://github.com/geminish77/RoamingMonitor/tree/ec3e196f299d566b8c97406c1a0cffc4515c0216)를 고정된 커밋으로 받아 해당 Mac의 CPU용 앱을 빌드하고 로컬 서명을 검증합니다. 무료 Command Line Tools 또는 Xcode와 macOS 14 이상 SDK가 필요합니다. 유료 개발자 계정이나 GitHub 로그인은 필요하지 않습니다. macOS 보안 설정을 변경하지 않으며 회사 정책에 따라 설치가 제한될 수 있습니다.
 
-- 이전 Local 앱은 `~/Library/Application Support/RoamingMonitor/Backups`에 백업합니다. 기존 DMG 앱과 측정 데이터는 삭제하지 않습니다.
+- 이전 Local 앱은 `~/Library/Application Support/RoamingMonitor/Backups`에 백업합니다. 다른 설치본과 측정 데이터는 삭제하지 않습니다.
 - 저장소를 이미 내려받았다면 폴더에서 `bash install-local.sh`를 실행해도 됩니다. 이 경우에도 고정 버전의 소스를 GitHub에서 다시 받습니다.
 - 실행 없이 설치하려면 `bash install-local.sh --no-launch`, 임시 폴더에서 검증하려면 `bash install-local.sh --test-install`을 사용합니다.
 - 이 명령은 1.2.1 전용입니다. 새 버전은 해당 버전의 README 명령을 사용하세요.
-
-## 1.2.1 바이너리 다운로드
-
-[macOS Universal DMG](https://github.com/geminish77/RoamingMonitor/raw/refs/heads/main/dist/RoamingMonitor-1.2.1-universal.dmg) · [ZIP](https://github.com/geminish77/RoamingMonitor/raw/refs/heads/main/dist/RoamingMonitor-1.2.1-universal.zip) · [SHA-256](dist/RoamingMonitor-1.2.1-universal-SHA256SUMS.txt)
-
-DMG를 열고 **Roaming Monitor.app → Applications**로 드래그하세요. 관리자 권한이 없는 경우 Finder에서 ⇧⌘G를 누르고 `~/Applications`를 입력한 뒤 그 폴더에 복사해도 됩니다. 디스크 이미지를 추출하고 복사한 앱을 여세요. PKG는 필요하지 않습니다.
-
-**실행 제한**  이 앱은 로컬 서명된 비공증 빌드입니다. 복사 후에도 Gatekeeper가 실행을 차단할 수 있습니다. 사용자 폴더에 설치해도 동일한 보안 검사가 적용됩니다.
-
-새 에메랄드색 아이콘을 앱과 창 상단에 적용했습니다. 이벤트 로그와 events.csv에서 출처 열을 제거했습니다. 원본 raw.ndjson에는 재분석용 출처가 남습니다. 앱 상단 버전, DMG 이름, 볼륨 이름은 모두 앱 번들의 버전을 사용합니다.
 
 ## 로밍 표시
 
@@ -80,7 +80,7 @@ bash build.sh
 bash test.sh
 ```
 
-설치된 Command Line Tools와 macOS SDK로 Universal 2 앱을 만듭니다. 빌드 후 `bash package.sh`로 dist 폴더에 DMG와 ZIP을 생성합니다. Xcode에서는 RoamingMonitor.xcodeproj를 열고 My Mac에서 실행하세요. App Sandbox를 사용하지 않는 로컬 ad hoc 서명입니다. 배포용 공증이나 제한 entitlement가 없습니다. com.apple.wifi.events가 없으면 polling으로 동작합니다. 위치 권한 요청 여부는 UserDefaults에 기록하며 실제 허용 상태는 Core Location에서 읽습니다. 테스트는 임시 폴더를 사용합니다. Tests/Radio.swift는 Sources/Analysis.swift 및 Sources/Collectors.swift와 함께 별도 컴파일하는 실장비 확인용입니다.
+설치된 Command Line Tools와 macOS SDK로 Universal 2 앱을 만듭니다. 빌드 후 `bash package.sh`로 dist 폴더에 버전이 포함된 PKG와 SHA-256 체크섬을 생성합니다. Developer ID 인증서 보유 시 SIGN_IDENTITY는 앱 서명에, INSTALLER_IDENTITY는 패키지 서명에 사용합니다. 공증은 별도 절차입니다. Xcode에서는 RoamingMonitor.xcodeproj를 열고 My Mac에서 실행하세요. App Sandbox를 사용하지 않는 로컬 ad hoc 서명입니다. 배포용 공증이나 제한 entitlement가 없습니다. com.apple.wifi.events가 없으면 polling으로 동작합니다. 위치 권한 요청 여부는 UserDefaults에 기록하며 실제 허용 상태는 Core Location에서 읽습니다. 테스트는 임시 폴더를 사용합니다. Tests/Radio.swift는 Sources/Analysis.swift 및 Sources/Collectors.swift와 함께 별도 컴파일하는 실장비 확인용입니다.
 
 ### 이 Mac에서 확인한 범위
 
