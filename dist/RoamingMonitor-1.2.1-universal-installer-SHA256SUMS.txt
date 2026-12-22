@@ -1,2 +1,0 @@
-394b0fb359b7e68fe66b7beabdef57e0b049522cbdf4577bc5c99883c0eb6822  RoamingMonitor-1.2.1-universal.pkg
-7e78115fa277755ec772d47bffc00957fc99ee8e6974024e863ea0c535f18afa  RoamingMonitor-1.2.1-universal-installer.dmg
