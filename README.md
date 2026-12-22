@@ -1,5 +1,26 @@
 # Wi-Fi Roaming Monitor
 
+[한국어](#한국어) · [English](#english) · [PKG](https://github.com/geminish77/RoamingMonitor/raw/refs/heads/main/dist/RoamingMonitor-1.2.1-universal.pkg) · [Demo](DEMO-045F60C0)
+
+## 한국어
+
+MacBook을 들고 사무실을 걸을 때 **어느 지점에서 Wi-Fi 연결 대상이 바뀌었고, 그때 통신이 얼마나 끊겼을까요?** Wi-Fi Roaming Monitor는 Mac에서 관측한 BSSID 전환과 신호 세기, 지연 시간, 패킷 손실을 같은 시간축에서 비교하는 macOS용 무선랜 진단 도구입니다.
+
+기업용 WLAN 현장 테스트나 구축 전후 품질 비교에 사용할 수 있습니다. Mac에 연결된 Wi-Fi를 측정하므로 특정 AP 제조사의 컨트롤러가 필요하지 않습니다.
+
+![모의 로밍 전후 화면. 같은 SSID에서 BSSID가 바뀌고 RSSI가 −70에서 −58 dBm으로 개선된 예](docs/roaming-demo.png)
+
+**데모 예시** · 위쪽은 전환 전, 아래쪽은 전환 직후입니다. 신호는 12 dB 강해졌지만 [예시 세션](DEMO-045F60C0/summary.json)에서 UDP 응답이 복구되기까지 205 ms가 걸렸습니다. 신호 세기와 서비스 중단 시간을 함께 확인하는 이유입니다.
+
+| 확인하려는 항목 | 앱에서 보는 위치 |
+|---|---|
+| 동일 SSID에서의 BSSID 전환, 재연결, 핑퐁 | 상단 배너와 Event log |
+| RSSI, SNR, 잡음, 채널, 주파수 대역 | 그래프와 현재 연결 |
+| 게이트웨이 및 외부망의 ICMP 응답 지연과 손실 | Ping Test |
+| 로밍 전후 UDP 지연, 손실률, 중단 시간 | Roam summary와 Session details |
+
+[설치](#클릭해서-설치하기) · [첫 실행](#첫-실행) · [실측](#실측) · [측정값 해석](#kpi와-파일)
+
 **1.2.1 · macOS 14 이상 · Apple Silicon 및 Intel**
 
 ## 클릭해서 설치하기
@@ -44,7 +65,7 @@ f=$(mktemp) && curl -fsSL https://raw.githubusercontent.com/geminish77/RoamingMo
 1. **Start → DEMO → Start DEMO**로 모의 측정을 시작합니다. 주황색 DEMO 배너를 확인하세요. 40초 주기의 고정된 합성 시나리오입니다. 약 9초에 −70 → −58 dBm 전환, 13초에 복귀, 19.5초에 단절, 26초에 전환이 나옵니다. DEMO는 500 ms RF, 100 ms 모의 probe, 500 ms timeout으로 고정됩니다.
 2. 그래프 왼쪽에서 지표를 선택합니다. 30s, 60s, 5m, All로 범위를 바꾸고 아래 슬라이더로 이동하세요. 이벤트 선 근처에 마우스를 올리거나 하단 행을 클릭하세요. 긴 행은 가로 스크롤됩니다. Live는 최신 구간으로 돌아갑니다.
 3. **Mark**로 현장 지점을 기록합니다. Pause는 수집과 송신을 멈춥니다. 경과 시간에는 일시정지가 포함되지만 재개 시 상태 및 outage 구간을 나눕니다. 시스템 sleep/wake도 별도 사건으로 처리합니다.
-4. **Stop** 후 전체 로그를 다시 읽어 판정합니다. Roam summary의 오른쪽과 Session details를 확인합니다. **Open**에서 이 폴더의 DEMO-045F60C0을 선택해도 됩니다. 재열기는 정적 탐색이며 실시간 재생은 DEMO를 사용합니다.
+4. **Stop** 후 전체 로그를 다시 읽어 판정합니다. Roam summary의 오른쪽과 Session details를 확인합니다. **Open**에서 저장소에서 내려받은 [DEMO-045F60C0](DEMO-045F60C0)을 선택해도 됩니다. 재열기는 정적 탐색이며 실시간 재생은 DEMO를 사용합니다.
 5. **Export**에서 폴더 또는 폴더와 ZIP을 선택합니다. 압축을 풀고 session.json과 raw.ndjson이 함께 있는 폴더를 열면 됩니다. 식별자 가리기는 SSID, BSSID, 호스트를 세션 내 가명으로 바꾸고 IP, AP 이름, 장비명, 메모 등을 제거합니다. 시각과 RF 정보는 남습니다. 공유 전 내용을 확인하세요. CSV를 스프레드시트에서 열 때 외부 SSID 등의 문자열은 수식이 실행되지 않도록 텍스트로 불러오세요.
 
 ## 실측
@@ -52,12 +73,12 @@ f=$(mktemp) && curl -fsSL https://raw.githubusercontent.com/geminish77/RoamingMo
 - 앱은 권한이 미결정일 때 각 사용자 계정에서 처음 활성화된 시점에 한 번 자동 요청합니다. 거부하면 자동으로 다시 묻지 않습니다. 직접 변경하려면 **위치 설정**을 누르거나 시스템 설정의 개인정보 보호 및 보안 → 위치 서비스에서 앱을 확인하세요. 앱은 좌표를 요청하거나 저장하지 않습니다. 재빌드하면 로컬 서명이 달라져 재승인이 필요할 수 있습니다.
 - **Start**에서 DEMO를 끄고 테스트명, 장소, VLAN, 인증, 펌웨어, 이동 경로, 임계값을 입력합니다. UDP 대상을 비워 두면 RF만 측정합니다. 설정은 세션별입니다. 기본 프로파일은 Voice이며 Data의 loss도 편의상 1%로 시작합니다. 계약 기준에 맞추세요.
 - 연결된 기본 Wi-Fi 인터페이스 하나를 자동 선택합니다. 위치 권한이 없으면 표시 가능한 RSSI 등은 오른쪽에 남고 식별자를 확인할 수 없는 구간은 그래프에 연결하지 않습니다. 전원 꺼짐, 인터페이스 상태와 채널 등으로 확인한 down, 식별 불가, 재조회 중 불일치를 구분합니다. 공개 API에서 누락된 전환은 복원할 수 없습니다.
-- 선택적으로 Load AP JSON에서 Tools/inventory.json과 같은 배열을 읽습니다. band는 문자열 2.4, 5, 6을 사용합니다. EIRP는 BSSID와 band가 일치하고 source 및 UTC timestamp가 있는 최근 과거 레코드만 표시합니다. age는 초 단위이며 자동 만료가 없으므로 데이터의 유효기간은 직접 확인하세요. 한 장비의 여러 라디오는 같은 alias를 지정해 비교하세요. AP 물리적 동일성은 자동 판정하지 않습니다.
+- 선택적으로 Load AP JSON에서 [Tools/inventory.json](Tools/inventory.json)과 같은 배열을 읽습니다. band는 문자열 2.4, 5, 6을 사용합니다. EIRP는 BSSID와 band가 일치하고 source 및 UTC timestamp가 있는 최근 과거 레코드만 표시합니다. age는 초 단위이며 자동 만료가 없으므로 데이터의 유효기간은 직접 확인하세요. 한 장비의 여러 라디오는 같은 alias를 지정해 비교하세요. AP 물리적 동일성은 자동 판정하지 않습니다.
 - Client Tx는 CoreWLAN의 mW 원값과 10 log10(mW)입니다. 이번 Mac이 반환한 1496 mW는 별도 교정되지 않은 드라이버 보고값입니다. AP EIRP가 아닙니다. Tx PHY는 처리량이 아니며 SNR은 동일 샘플의 RSSI와 noise 차입니다. Security는 SDK 열거형 숫자입니다. 단일 BSSID 관측만으로 FT, MLO 링크, k/v 사용 여부를 확인할 수 없습니다.
 
 ## UDP echo
 
-권한이 있는 동일 VLAN의 유선 서버에서 Python 3으로 실행하세요. 첫 인수는 서버의 LAN IPv4, 두 번째는 허용할 Mac의 Wi-Fi IPv4입니다. 예시 주소를 현장 값으로 바꾸세요.
+권한이 있는 동일 VLAN의 유선 서버에서 [UDP 에코 서버](Tools/echo.py)를 Python 3으로 실행하세요. 첫 인수는 서버의 LAN IPv4, 두 번째는 허용할 Mac의 Wi-Fi IPv4입니다. 예시 주소를 현장 값으로 바꾸세요.
 
 ```sh
 python3 Tools/echo.py 192.168.10.20 192.168.10.31 --port 7070
@@ -98,3 +119,91 @@ bash test.sh
 - 대상마다 1초 간격, 응답 제한 900 ms입니다. 활성 구간과 주소가 같은 최근 최대 60건의 RTT와 손실률을 표시합니다. 측정 불가 항목은 분모에서 제외합니다. 응답 제한을 넘기면 손실로 처리합니다. ICMP 차단 또는 응답 제한도 손실로 보일 수 있습니다.
 - Stop 후 Export에서 pings.csv 및 summary.json의 pings 항목을 확인하세요. UDP 로밍 판정에는 합산하지 않습니다. DEMO 모드에서는 두 대상 모두 가상 데이터이며 패킷을 보내지 않습니다.
 - Tests/PingSmoke.swift 는 Wi-Fi 게이트웨이 존재 여부와 로컬 루프백 ICMP 응답을 확인합니다. Sources/Analysis.swift, Storage.swift, Session.swift, Collectors.swift, Ping.swift와 함께 컴파일하세요.
+
+---
+
+## English
+
+**Wi-Fi Roaming Monitor for macOS** helps network engineers run WLAN walk tests with a MacBook. Follow BSSID changes on a timeline, then check whether each transition coincided with packet loss, higher latency or a service interruption. The app uses Apple's CoreWLAN framework and works without an access point controller.
+
+[Install](#installation) · [Try the demo](#try-the-demo) · [Field testing](#field-testing) · [Interpret results](#interpret-results) · [Build](#build-and-test) · [한국어](#한국어)
+
+![Demo showing a BSSID transition from 5 to 6 GHz with a 12 dB increase in signal strength](docs/roaming-demo.png)
+
+In the [synthetic example](DEMO-045F60C0/summary.json), the signal improves from −70 to −58 dBm. Yet the UDP probes show **205 ms of service interruption**. The signal chart shows where the Mac changed radios. The probe results show what happened to traffic.
+
+### Installation
+
+Version 1.2.1 supports macOS 14 or later on Apple Silicon and Intel. Save your session and quit any running copy with ⌘Q. Choose one installation method.
+
+**Build locally with Terminal**
+
+Review the [installer script](https://github.com/geminish77/RoamingMonitor/blob/6a8e007d02651e2279b3120081010f54008bbf49/install-local.sh). If you trust it, open Terminal with Spotlight and run the following command without `sudo`.
+
+```bash
+f=$(mktemp) && curl -fsSL https://raw.githubusercontent.com/geminish77/RoamingMonitor/6a8e007d02651e2279b3120081010f54008bbf49/install-local.sh -o "$f" && /bin/bash "$f"
+```
+
+Keep Terminal open. Approve the Apple Command Line Tools installation if prompted. If it takes longer than 30 minutes, finish installing the tools and run the command again. The script fetches the [pinned source revision](https://github.com/geminish77/RoamingMonitor/tree/ec3e196f299d566b8c97406c1a0cffc4515c0216), compiles for your Mac, checks the local signature and opens `~/Applications/Roaming Monitor Local.app`. Previous local builds are backed up under `~/Library/Application Support/RoamingMonitor/Backups`. No paid developer membership or GitHub account is required.
+
+**Use the macOS installer**
+
+[Download the Universal 2 package](https://github.com/geminish77/RoamingMonitor/raw/refs/heads/main/dist/RoamingMonitor-1.2.1-universal.pkg) · [Verify SHA-256](dist/RoamingMonitor-1.2.1-universal.pkg.sha256)
+
+Double-click the PKG, choose **Continue → Install**, authenticate as an administrator, then open **Roaming Monitor** from Applications. The package is unsigned and the app has an ad hoc signature. Apple has not notarized this build. Gatekeeper may block installation or launch. Follow your organization's software policies.
+
+### Try the demo
+
+1. Select **Start → DEMO → Start DEMO**. The orange DEMO label identifies simulated data. The first transition occurs around 9 seconds, followed by a return at 13 seconds, a disconnect at 19.5 seconds and another transition at 26 seconds.
+2. Switch between RSSI, SNR, noise and Tx PHY rate. Choose a time range, drag the slider or select an event to inspect it. **Live** returns to the latest samples. The connection banner stays current while you scroll. A roam highlights the banner and chart border for 3.5 seconds.
+3. Press **Mark** to record a waypoint. **Pause** stops sampling and probe traffic. Resuming starts a new measurement segment, so the pause does not count as an outage.
+4. Press **Stop** to calculate the final results. Look at **Roam summary** and **Session details**. To explore a saved session, download the [demo folder](DEMO-045F60C0) and select it with **Open**.
+
+### Field testing
+
+Allow Location Services when prompted so macOS can expose SSID and BSSID. The app does not collect geographic coordinates. If identifiers are missing, check **System Settings → Privacy & Security → Location Services**. The app leaves gaps where it cannot verify the association.
+
+Turn DEMO off. Enter the test name, site, firmware, authentication method, VLAN and walking route. Choose thresholds appropriate for the site. The Voice and Data profiles are examples. Monitor a stationary baseline for five minutes, then walk the same route in both directions and mark the same landmarks.
+
+| Measurement | How to use it |
+|---|---|
+| Wi-Fi signal and BSSID | Leave UDP targets blank and Ping Test off for passive monitoring of the Mac's current Wi-Fi interface. |
+| ICMP ping | Open **Ping Test** and select the Wi-Fi IPv4 gateway, the external address `168.126.63.1`, or both. Each target receives one ping per second with a 900 ms timeout. The sidebar summarizes up to 60 recent observations. ICMP filtering can affect results. |
+| UDP echo | Use an authorized wired server to measure round-trip time, packet loss and recovery during a roam. The default interval is 100 ms and the timeout is 500 ms. |
+| AP inventory | Use **Load AP JSON** with the [sample format](Tools/inventory.json). AP EIRP requires an external value matching BSSID and band, with a source and timestamp. Check its age before use. |
+
+#### Set up UDP echo
+
+Run the [Python 3 responder](Tools/echo.py) on an authorized wired host on the same VLAN. Replace the first address with the server's LAN IPv4 address and the second with the Mac's Wi-Fi IPv4 address.
+
+```sh
+python3 Tools/echo.py 192.168.10.20 192.168.10.31 --port 7070
+```
+
+Restrict the firewall to the test Mac. Keep the responder off the public internet and stop it with Ctrl+C. Enter the server address in **Primary** and set **Port** to 7070. **Secondary** accepts another endpoint on the same port. The app sends 96-byte UDP payloads over a required Wi-Fi path. Check the server, routing and VPN state before attributing a timeout to roaming.
+
+### Interpret results
+
+- **Roam** counts an observed BSSID change on the same SSID with no observed disconnect or uncertain sample in between. Reconnects and SSID switches are counted separately. Ping-pong marks a return to a previous BSSID within the configured window.
+- **Signal** uses RSSI and noise in dBm. SNR is their difference in dB. Tx PHY rate describes the link rate. Client Tx power is the Mac's driver-reported value. Neither metric measures AP EIRP.
+- **Timing** uses the interval between observations. It cannot establish 802.11r handshake latency, use of 802.11k/v or individual Wi-Fi 7 MLO link changes. Compare with controller logs or an independent capture for protocol analysis.
+- **Loss and recovery** count missing and late UDP replies as losses. Pending and invalid observations are excluded. Outage starts at the scheduled time of the first failed probe and ends at the first recovery reply. RTT variation is the mean absolute difference between consecutive valid round-trip times.
+- **Roam reviews** use five seconds of primary-target data on either side of each transition. Insufficient samples or an unstable baseline can prevent a verdict. A session without transitions cannot establish a roaming pass.
+
+### Save and share results
+
+Sessions stay under `~/Library/Application Support/RoamingMonitor/`. Stop before quitting. **Export** writes a folder and optionally a ZIP. Reopen the folder containing `session.json` and `raw.ndjson`. Use `samples.csv`, `events.csv`, `probes.csv` and `pings.csv` for analysis and `summary.json` for aggregate metrics. Elapsed times and RTTs are in milliseconds.
+
+Review exported files before sharing. Redacted exports replace identifiers and remove IP addresses, aliases and notes, but retain timestamps and RF data. Import external text fields as text when opening CSVs in a spreadsheet.
+
+### Build and test
+
+```sh
+bash build.sh
+bash test.sh
+bash package.sh
+```
+
+The build creates a Universal 2 app. The packaging script produces a versioned PKG and checksum. You can also open [RoamingMonitor.xcodeproj](RoamingMonitor.xcodeproj) in Xcode. Without the Wi-Fi events entitlement, the app uses polling.
+
+The local build and launch were checked on Apple Silicon. Tests cover transition classification, packet ordering and loss, session replay, redacted exports and a simulated workload of 7,200 Wi-Fi samples and 36,000 probes. Intel hardware, macOS 14 hardware, a full hour of continuous field operation and controlled multi-AP roaming still need independent validation.
